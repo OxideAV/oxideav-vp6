@@ -772,18 +772,18 @@ mod tests {
         // then pure inheritance); node 5 becomes 76 from the AC
         // prec-1 walk onwards only.
         let mut target = CoeffProbBanks::keyframe();
-        for plane in 0..NUM_PLANES {
-            target.dc_probs[plane][2] = 40;
-            for prec in 0..crate::tokens::NUM_AC_PREC_CONTEXTS {
-                for band in 0..crate::tokens::NUM_AC_BANDS {
-                    target.ac_probs[plane][prec][band][2] = 40;
+        for (dc, contexts) in target.dc_probs.iter_mut().zip(&mut target.ac_probs) {
+            dc[2] = 40;
+            for bands in contexts {
+                for probs in bands {
+                    probs[2] = 40;
                 }
             }
         }
-        for prec in 1..crate::tokens::NUM_AC_PREC_CONTEXTS {
-            for plane in 0..NUM_PLANES {
-                for band in 0..crate::tokens::NUM_AC_BANDS {
-                    target.ac_probs[plane][prec][band][5] = 76;
+        for contexts in &mut target.ac_probs {
+            for bands in &mut contexts[1..] {
+                for probs in bands {
+                    probs[5] = 76;
                 }
             }
         }

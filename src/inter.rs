@@ -1610,8 +1610,8 @@ mod tests {
             },
         );
         // TL luma block row 0: source columns 1..=8 → 1,2,..,8.
-        for c in 0..8 {
-            assert_eq!(mb.luma[0][c], (c as u8) + 1, "shifted column read");
+        for (c, &sample) in mb.luma[0][..8].iter().enumerate() {
+            assert_eq!(sample, (c as u8) + 1, "shifted column read");
         }
     }
 
