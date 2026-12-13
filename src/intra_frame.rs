@@ -31,7 +31,7 @@
 //! (1,1)`; MB1's occupy `(0,2) (0,3) (1,2) (1,3)`), the plane-raster
 //! [`crate::tokens::DcZeroContextTracker`] — which assumes pure raster
 //! decode order — cannot supply these neighbours. The driver therefore
-//! maintains an explicit per-plane [`PlaneDcGrid`] of each decoded
+//! maintains an explicit per-plane `PlaneDcGrid` of each decoded
 //! block's coded DC value and zero-ness, indexed by `(block_row,
 //! block_col)`, and resolves the left/above neighbours by direct grid
 //! lookup. For an all-intra frame every block carries

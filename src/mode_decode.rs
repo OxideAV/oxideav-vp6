@@ -8,7 +8,7 @@
 //! the MB simply repeats the previously-coded MB's mode; if not, a
 //! per-`(availability, last_mode)` row of node probabilities
 //! (`ModeDecisionTree[type][lastmode]`, built by round 10's
-//! [`modes::build_mode_decision_tree`]) drives a nine-node binary-tree
+//! `modes::build_mode_decision_tree`) drives a nine-node binary-tree
 //! descent down to one of the ten modes.
 //!
 //! ## Resolving the prior DOCS-GAP
@@ -75,12 +75,12 @@
 //! * [`decode_mode_from_probs`] — convenience that derives the
 //!   `probModeSame` value and the node-probability row from a
 //!   `probXmitted` table (via round 10's
-//!   [`modes::probability_mode_same`] /
-//!   [`modes::mode_decision_tree_node_probability`]) before walking.
+//!   `modes::probability_mode_same` /
+//!   `modes::mode_decision_tree_node_probability`) before walking.
 //! * [`descend_mode_tree`] — the nine-node descent in isolation
 //!   (used once the root "same as last" bit has already decided the
 //!   MB is *not* a repeat), exposed for callers that have a
-//!   pre-built [`modes::ModeDecisionTreeRow`].
+//!   pre-built `modes::ModeDecisionTreeRow`.
 //!
 //! ## Provenance
 //!
@@ -109,7 +109,7 @@ use crate::modes::{
 /// `stats` is one `ModeDecisionTree[type][lastmode]` row (nine node
 /// probabilities), as produced by
 /// [`modes::build_mode_decision_tree`](crate::modes::build_mode_decision_tree)
-/// or [`modes::mode_decision_tree_node_probability`].
+/// or `modes::mode_decision_tree_node_probability`.
 ///
 /// At each node `B(stats[node]) == 0` follows the left (numerator)
 /// child and `== 1` follows the right child, per the module-level
@@ -204,9 +204,9 @@ pub fn decode_mode(
 /// [`mode_prob_update`](crate::mode_prob_update)) rather than the
 /// pre-built `probModeSame` / `ModeDecisionTree` arrays. Computes
 /// `probModeSame[type][lastmode]` via
-/// [`modes::probability_mode_same`] and the nine
+/// `modes::probability_mode_same` and the nine
 /// `ModeDecisionTree[type][lastmode][node]` entries via
-/// [`modes::mode_decision_tree_node_probability`], then walks the
+/// `modes::mode_decision_tree_node_probability`, then walks the
 /// tree.
 pub fn decode_mode_from_probs(
     bc: &mut BoolCoder,

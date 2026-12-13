@@ -82,11 +82,9 @@ use crate::near_mv::{MotionVector, NeighbourMv};
 /// `(0, -1)` is the macroblock immediately to its left. These are
 /// exactly the first two entries of
 /// [`crate::modes::NEAR_MACROBLOCKS`]; the constant is re-exposed here
-/// (and the [`above_left_offsets_match_near_macroblocks`] test pins it
+/// (and the `above_left_offsets_match_near_macroblocks` test pins it
 /// against that table) so the geographic constraint of the §11 intro
 /// stays locatable in code search.
-///
-/// [`above_left_offsets_match_near_macroblocks`]: tests::above_left_offsets_match_near_macroblocks
 pub const DIFF_REFERENCE_OFFSETS: [(i8, i8); 2] = [(-1, 0), (0, -1)];
 
 /// Walk the two §11-restricted neighbour offsets (above, left) against

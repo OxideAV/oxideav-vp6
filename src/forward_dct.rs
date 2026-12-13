@@ -72,7 +72,7 @@ fn alpha(u: usize) -> f64 {
 ///          cos((2x+1)uπ/16) cos((2y+1)vπ/16)
 /// ```
 ///
-/// scaled by [`IDCT_DC_GAIN`] so that the §16 inverse's `1/32` pure-DC
+/// scaled by `IDCT_DC_GAIN` so that the §16 inverse's `1/32` pure-DC
 /// gain is exactly undone (a flat input of value `s` yields `out[0] = s
 /// · 32 · α(0)² · 8 · 8`-normalised DC that, after `idct`, returns `s`).
 /// Each coefficient is rounded to the nearest integer (ties away from

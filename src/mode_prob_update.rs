@@ -4,7 +4,7 @@
 //! The §10 macroblock coding-mode decoder reads from a persistent
 //! `probXmitted[3][20]` table (the per-`ModeAvailability` mode
 //! probabilities). At every I-frame that table is reset to
-//! [`modes::VP6_BASELINE_XMITTED_PROBS`]; for P-frames it persists
+//! `modes::VP6_BASELINE_XMITTED_PROBS`; for P-frames it persists
 //! from the previously decoded frame. In **both** cases the frame
 //! header carries an optional update bitstream that mutates the table
 //! before the per-MB mode decode runs. This module decodes that
@@ -35,7 +35,7 @@
 //! ```
 //!
 //! `SetNewBaselineProbs` copies `VP6_ModeVq[situation][WhichVector]`
-//! (the round-10 [`modes::VP6_MODE_VQ`] bank) into the situation's
+//! (the round-10 `modes::VP6_MODE_VQ` bank) into the situation's
 //! `probXmitted` row before the per-value updates apply.
 //!
 //! ## The per-value record (Table 9)
@@ -55,8 +55,8 @@
 //! `0..=255` counts (not directly-read `B(prob)` node probabilities):
 //! the §10 decision-tree builder consumes them through `1 +
 //! probXmitted[...]` denominators, so a value of `0` is valid (and the
-//! baseline banks [`modes::VP6_BASELINE_XMITTED_PROBS`] /
-//! [`modes::VP6_MODE_VQ`] contain many zeros). The sum is therefore
+//! baseline banks `modes::VP6_BASELINE_XMITTED_PROBS` /
+//! `modes::VP6_MODE_VQ` contain many zeros). The sum is therefore
 //! clamped into `0..=255`, the 8-bit storage range.
 //!
 //! ## Spec inconsistency noted (resolved by dimension)
@@ -235,7 +235,7 @@ pub fn update_mode_probs_for_situation(
 /// [`update_mode_probs_for_situation`] to each `probXmitted` row.
 ///
 /// The caller seeds `prob_xmitted` from
-/// [`modes::VP6_BASELINE_XMITTED_PROBS`] (I-frame) or carries it from
+/// `modes::VP6_BASELINE_XMITTED_PROBS` (I-frame) or carries it from
 /// the previous frame (P-frame) before calling; this driver only
 /// applies the in-bitstream deltas.
 pub fn update_mode_probs(

@@ -268,7 +268,7 @@ pub fn decode_dc(bc: &mut BoolCoder<'_>, node_probs: &[u8; NUM_TREE_NODES]) -> R
 ///   `Prec` context the caller threads into the next decode is
 ///   `WasZero` (which also gates the "implicitly-1" first-decision
 ///   shortcut on the *next* coefficient).
-/// * [`AcOutcome::Value(coeff)`] — a value-carrying token was
+/// * `AcOutcome::Value(coeff)` — a value-carrying token was
 ///   decoded; the signed AC coefficient is `coeff`. The `Prec`
 ///   context for the next step is `WasOne` if the magnitude is 1 and
 ///   `WasGreaterThanOne` otherwise; this routine returns the updated

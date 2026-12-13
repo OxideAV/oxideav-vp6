@@ -1327,7 +1327,7 @@ fn mb_inputs_for_ref(
 /// reference, whichever reconstructs more cheaply.
 ///
 /// Per MB the encoder builds the §10 single-vector mode decision against both
-/// references ([`mb_inputs_for_ref`] → [`decide_mb_mode_golden`]) and emits
+/// references (`mb_inputs_for_ref` → `decide_mb_mode_golden`) and emits
 /// the chosen reference's mode set: `CODE_INTER_NO_MV` / `CODE_INTER_NEAREST_MV`
 /// / `CODE_INTER_NEAR_MV` / `CODE_INTER_PLUS_MV` for the previous frame, or
 /// `CODE_USING_GOLDEN` / `CODE_GOLD_NEAREST_MV` / `CODE_GOLD_NEAR_MV` /
@@ -1579,7 +1579,7 @@ pub const FOURMV_SAD_MARGIN: u64 = 256;
 ///
 /// Per MB the encoder runs both the single-vector mode decision (the
 /// [`encode_inter_frame_me`] path) **and** a four-block independent search
-/// ([`search_luma_block_mv`] per 8×8 luma block). When the FourMV total luma
+/// (`search_luma_block_mv` per 8×8 luma block). When the FourMV total luma
 /// SAD beats the single-vector SAD by the margin **and** every per-block
 /// delta is §11.1-representable, the MB is coded `CODE_INTER_FOURMV`:
 /// [`crate::fourmv::encode_fourmv_macroblock`] emits the four Table 10 block
@@ -2005,7 +2005,7 @@ pub const ME_LAMBDA_SAD: u64 = 64;
 
 /// The SAD hysteresis the Golden-Frame reference must beat the previous-frame
 /// reference by before the Golden-aware encoder switches a MB's reference
-/// (see [`decide_mb_mode_golden`]). A reference switch loses the
+/// (see `decide_mb_mode_golden`). A reference switch loses the
 /// same-reference §14 DC-prediction and §11 differential-MV continuity with
 /// the surrounding previous-frame MBs and costs marginally more §10 mode-tree
 /// bits, so a Golden win must clear this margin to be worth taking.

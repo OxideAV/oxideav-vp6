@@ -37,7 +37,7 @@
 //! consistent (64 = 1 + 63) and the pseudocode bound is a clear
 //! off-by-one against it; an 8x8 block has 64 coefficients and a
 //! decoder that left index 63 at its quantized magnitude would produce
-//! a wrong reconstruction. [`dequantize_block`] follows the prose and
+//! a wrong reconstruction. `dequantize_block` follows the prose and
 //! dequantizes all 64 coefficients (DC at 0, AC at 1..=63).
 
 /// DC dequantization factors indexed by `DctQMask` (spec §15

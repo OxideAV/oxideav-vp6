@@ -9,7 +9,7 @@
 //! | §9 raw-bit header prefix      | [`Vp6FrameHeader::parse`] |
 //! | §9 BoolCoder header tail      | [`Vp6HeaderTail::parse_with`] |
 //! | §11.3/§11.4 filter config     | [`FilterConfig::from_header`] |
-//! | I-frame coefficient decode    | [`decode_intra_frame`]    |
+//! | I-frame coefficient decode    | `decode_intra_frame`    |
 //! | P-frame fused driver          | [`decode_inter_frame_with_refs`] |
 //! | §4 golden-frame bookkeeping   | [`ReferenceFrames`]       |
 //!
@@ -47,9 +47,9 @@
 //!   *Mv Tree* → §8 Figure 5 *Coefficient Probability Updates* → per-MB
 //!   data.
 //!
-//! This module sequences exactly that order. [`decode_keyframe`] consumes
+//! This module sequences exactly that order. `decode_keyframe` consumes
 //! the Figure-5 pass ([`decode_coefficient_prob_updates`]) and
-//! [`decode_interframe`] consumes all three passes
+//! `decode_interframe` consumes all three passes
 //! ([`crate::mode_prob_update::update_mode_probs`] →
 //! [`crate::mv_prob_update::update_mv_probs`] →
 //! [`decode_coefficient_prob_updates`]) before dispatching. Each bank
